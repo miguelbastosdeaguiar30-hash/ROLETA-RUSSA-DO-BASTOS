@@ -1,0 +1,13 @@
+{
+  "background_color": "#322c29",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "ROLETA DO BASTOS",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "ROLETA DO BASTOS",
+  "start_url": "/",
+  "theme_color": "#393331",
+  "id": "Bastos",
+  "description": "Roleta russa generica"
+}
