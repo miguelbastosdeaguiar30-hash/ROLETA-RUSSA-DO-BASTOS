@@ -1,0 +1,28 @@
+ROLETA-RUSSA
+
+COMO JOGAR
+Abra index.html no navegador (PC ou celular). Sem internet, sem servidor.
+Mantenha index.html, style.css, game.js e a pasta assets/ juntos.
+
+TROCAR AS ARTES (PNG com fundo transparente, em assets/)
+Em game.js, preencha o objeto ART no topo:
+ player (esquerda), cpu (direita)  personagens sentados; o bot olha para a ESQUERDA
+ gun               o revólver único (cano para a DIREITA)
+ handL, handR       mãos do jogador (adversário: handCpuL, handCpuR)
+ table, background  mesa e parede do porão
+Campo vazio = placeholder provisório (silhueta, bolas, CSS).
+
+AJUSTES
+ Posições das mãos+revólver (lado do jogador; o bot é espelhado): POSES em game.js.
+ Frases do GAME OVER: PHRASES. Piscadas da lâmpada: lampLoop().
+
+MODOS
+ JOGAR        você contra o computador
+ 2 JOGADORES  duas pessoas no mesmo aparelho, passando o revólver
+ ARCADE       vitórias seguidas contra o computador; o recorde fica salvo no navegador
+
+ÁUDIO (assets/audio)
+ click.mp3 (cliques nos menus), dont_do_this.mp3 (aviso), menu_principal.mp3 (menu),
+ nice_job.mp3 (game over e vitória), in_game.mp3 (partida, bem baixinho).
+ Troque arquivos e volumes no objeto AUDIO, no topo do game.js.
+ Alguns navegadores bloqueiam som antes do primeiro toque: se isso acontecer, a tela de aviso pede um toque para ativar o som.

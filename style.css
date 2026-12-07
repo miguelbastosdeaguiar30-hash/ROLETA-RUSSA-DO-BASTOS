@@ -1,0 +1,175 @@
+/* ===== Roleta-Russa — estilo (porão) ===== */
+:root{
+  --ink:#e8e0cf; --dim:#8a8168; --fire:#ff8a1f;
+  --title:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
+  --text:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--ink);font-family:var(--text);overflow:hidden}
+#app{position:relative;height:100%;max-width:980px;margin:0 auto;background:#050402}
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);gap:18px;text-align:center}
+.screen.active{display:flex;animation:fadein 1.4s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* aviso */
+#warn{background:#000;color:#fff;gap:40px}
+.warn-box{max-width:22em;display:flex;flex-direction:column;gap:26px;font:700 clamp(17px,4.4vw,26px)/1.5 Arial,Helvetica,sans-serif;letter-spacing:.08em}
+.w1{font-size:1.5em;letter-spacing:.2em}
+#warnHint{font-size:14px;letter-spacing:.15em;color:#777;opacity:0;transition:opacity 1.5s}
+#warnHint.on{opacity:1;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* menu */
+/* Logo dimensionada pela largura e altura disponíveis para nunca escapar da tela */
+.logo-lockup{width:min(92vw,620px);display:flex;flex-direction:column;align-items:center;gap:0;flex:0 1 auto}
+h1{width:100%;font:900 clamp(42px,min(12.5vw,14vh),112px)/.84 var(--title);
+  letter-spacing:.025em;text-shadow:0 0 40px rgba(255,190,70,.12);overflow-wrap:normal}
+.logo-bastos{align-self:center;margin-top:2px;color:#650b0b;
+  font:900 italic clamp(24px,6.4vw,42px)/.9 Impact,Haettenschweiler,"Arial Narrow Bold",fantasy;
+  letter-spacing:-.035em;text-shadow:1px 1px 0 #260303, -1px 0 0 #8d1717, 0 2px 5px #000;
+  transform:rotate(-4deg);animation:bastos-tremble 2.8s ease-in-out infinite}
+@keyframes bastos-tremble{
+  0%,88%,100%{transform:rotate(-4deg) translate(0,0)}
+  90%{transform:rotate(-3deg) translate(1px,-1px)}
+  92%{transform:rotate(-5deg) translate(-1px,1px)}
+  94%{transform:rotate(-3.5deg) translate(1px,0)}
+  96%{transform:rotate(-4deg) translate(0,0)}
+}
+.sub{color:var(--dim);font-style:italic;letter-spacing:.2em;margin-bottom:12px}
+
+.btn{font:400 clamp(15px,4vw,21px) var(--title);letter-spacing:.18em;color:var(--ink);background:rgba(0,0,0,.4);
+  border:1px solid #5a5240;padding:13px 20px;cursor:pointer;transition:background .25s,color .25s;touch-action:manipulation}
+.btn:hover:not(:disabled),.btn:focus-visible{background:var(--ink);color:#000;outline:none}
+.btn:disabled{opacity:.25;cursor:not-allowed}
+.btn.big{font-size:clamp(20px,min(6vw,6vh),34px);padding:12px 40px;min-width:min(78vw,320px)}
+.menu-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+#menu{gap:clamp(6px,1.5vh,12px);padding: max(8px,env(safe-area-inset-top)) 16px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+@media(max-height:520px){
+  #menu{gap:4px}
+  h1{font-size:clamp(36px,10vh,64px)}
+  .logo-bastos{font-size:clamp(20px,5vh,28px)}
+  .sub{margin-bottom:4px;font-size:13px}
+  .btn.big{padding:8px 24px;font-size:clamp(17px,4vh,24px)}
+  .menu-btns{gap:6px}
+}
+
+/* partida — vista lateral 2D que ocupa a TELA TODA.
+   --u = 1% da altura do quadro de jogo; --px = 1% da largura do quadro. O quadro fica centralizado
+   e o fundo (parede/chão) se estende até as bordas, então não sobram faixas pretas. */
+#game{justify-content:flex-start;padding:0;gap:0;background:#0b0804}
+#stage{position:absolute;inset:0;container-type:size;overflow:hidden}
+#scene{position:absolute;inset:0;background:#3a2e1b;--R:.8;--u:min(1cqh,1.25cqw);--px:calc(var(--R) * var(--u))}
+@container (min-aspect-ratio:1/1){#scene{--R:1.3;--u:min(1cqh,.77cqw)}}
+#scene>*{position:absolute}
+
+/* HUD no canto superior esquerdo (a lâmpada fica no centro) */
+#hud{position:absolute;z-index:14;top:calc(10px + env(safe-area-inset-top));left:12px;width:clamp(150px,30vw,340px);
+  text-align:left;pointer-events:none;text-shadow:0 1px 6px #000}
+#turn{font:400 clamp(16px,3.2vw,24px) var(--title);letter-spacing:.22em}
+#turn.cpu{color:var(--dim)}
+#score{margin-top:4px;white-space:pre-line;font-size:clamp(12px,2.4vw,15px);letter-spacing:.12em;color:#c9b98d}
+#log{margin-top:6px;color:#b3a784;font-style:italic;font-size:clamp(13px,2.6vw,17px)}
+
+/* parede e chão: velhos, manchados, legíveis */
+#wall{left:0;right:0;top:0;bottom:calc(50% - 30 * var(--u));background:
+   radial-gradient(ellipse 26% 22% at 14% 30%,rgba(20,10,0,.35),transparent),
+   radial-gradient(ellipse 20% 30% at 86% 40%,rgba(20,10,0,.32),transparent),
+   linear-gradient(90deg,transparent 60%,rgba(0,0,0,.22) 62%,transparent 66%),
+   repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.2) 22px 24px),
+   repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px),
+   linear-gradient(#6a5733,#3d301c)}
+#floor{left:0;right:0;top:calc(50% + 30 * var(--u));bottom:0;border-top:3px solid #1a1208;background:
+   repeating-linear-gradient(90deg,transparent 0 70px,rgba(0,0,0,.28) 70px 72px),linear-gradient(#3b2d19,#1f160c)}
+#wall.custom,#table.custom{background-repeat:no-repeat}
+
+/* lâmpada amarela */
+#lamp{left:50%;top:0;width:0;height:calc(50% - 39 * var(--u));z-index:2}
+.cord{position:absolute;left:-1px;top:0;width:2px;height:100%;background:#120c05}
+#bulb{position:absolute;left:-10px;top:100%;width:20px;height:24px;border-radius:50% 50% 45% 45%;
+  background:#ffdc8c;box-shadow:0 0 34px 16px rgba(255,195,70,.75)}
+#cone{inset:0;z-index:9;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 70% 60% at 50% calc(50% - 39 * var(--u)),rgba(255,200,80,.45),rgba(255,170,50,.16) 50%,transparent 78%)}
+#shade{inset:0;z-index:10;pointer-events:none;background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 35%,rgba(0,0,0,.55) 100%)}
+#scene.out #cone{opacity:0}
+#scene.out #shade{background:radial-gradient(ellipse 90% 80% at 50% 45%,rgba(0,0,0,.35) 10%,rgba(0,0,0,.8) 100%)}
+#scene.out #bulb{background:#5a4620;box-shadow:none}
+
+/* personagens sentados: jogador à esquerda (olha p/ direita), adversário à direita */
+.fig{height:calc(50 * var(--u));aspect-ratio:100/140;top:calc(50% - 20 * var(--u));transform:translateX(-50%);z-index:2}
+#char-player{left:calc(50% - 28 * var(--px))}
+#char-cpu{left:calc(50% + 28 * var(--px))}
+.fig svg,.fig img{display:block;width:100%;height:100%;object-fit:contain}
+.fig svg{fill:#2e2517;stroke:#a58f5e;stroke-width:1.6}
+#char-cpu svg{transform:scaleX(-1)}              /* a arte própria do bot deve ser desenhada olhando para a ESQUERDA */
+
+/* mesa plana, vista de lado */
+#table{left:calc(50% - 12 * var(--px));width:calc(24 * var(--px));top:calc(50% + 8 * var(--u));height:calc(22 * var(--u));z-index:3;background:
+   linear-gradient(#7a5a34,#523a1e) 0 0/100% 14% no-repeat,
+   linear-gradient(#3b2813,#2a1c0d) 6% 100%/5% 86% no-repeat,
+   linear-gradient(#3b2813,#2a1c0d) 94% 100%/5% 86% no-repeat}
+
+/* revólver único + mãos: posição/rotação/escala/espelho vêm do JS (POSES) */
+#gun,.hands{height:calc(8 * var(--u));aspect-ratio:2;left:50%;top:50%;
+  transform:translate(-50%,-50%) scaleX(var(--f,1)) rotate(var(--r,0deg)) scale(var(--s,1));
+  transition:left .85s cubic-bezier(.5,0,.2,1),top .85s cubic-bezier(.5,0,.2,1),transform .85s cubic-bezier(.5,0,.2,1)}
+#gun{z-index:7}.hands{z-index:8}
+.gunart{position:relative;width:100%;height:100%}
+.gunart svg,.gunart img{width:100%;height:100%;object-fit:contain}
+.gunart svg{fill:#a39b82;stroke:#e6dcc0;stroke-width:1.5}
+.gunart .cyl{fill:#4a4330}
+.gunart .fl{fill:#1f1b12;stroke:none}
+.gunart .wood{fill:#6b4a28;stroke:#c9a56a}
+.hand{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#a8977c,#4a3f2e 72%);box-shadow:0 2px 6px #000a}
+.hand.l{left:6%;top:48%}.hand.r{left:42%;top:40%}
+.hand.has-art{background:none;box-shadow:none}
+.hand img{width:100%;height:100%;object-fit:contain}
+
+/* girar: cilindro balança e a mão da frente dá um peteleco */
+#gun.spin .gunart{animation:wob .9s ease-in-out}
+.hands.spin .hand.r{animation:flick .9s ease-in-out}
+@keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
+@keyframes flick{0%,100%{translate:0 0}30%{translate:-20% -90%}60%{translate:60% -90%}85%{translate:15% -20%}}
+
+/* chama no cano (único elemento colorido) */
+.flame{position:absolute;right:-18%;top:20%;width:40%;height:30%;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse at 10% 50%,#fff 0%,#ffd27a 25%,var(--fire) 55%,transparent 75%);
+  clip-path:polygon(0 50%,35% 0,55% 30%,100% 50%,55% 70%,35% 100%)}
+#gun.fire .flame{animation:boom .14s ease-out}
+#gun.fire .gunart{animation:recoil .16s}
+@keyframes boom{0%{opacity:1;transform:scale(.4)}60%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes recoil{50%{transform:translateX(-8%)}}
+
+/* botões: sobem da base da tela (sobre o chão vazio) e descem ao escolher */
+#actions{position:absolute;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:14px 10px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8) 40%);
+  transform:translateY(110%);transition:transform .45s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+#actions.show{transform:none;pointer-events:auto}
+#actions .btn{padding:12px 6px;font-size:clamp(12px,3.2vw,18px);letter-spacing:.1em;line-height:1.2}
+@media(min-width:700px){#actions{max-width:760px;margin:0 auto}}
+
+#over{background:#000;gap:clamp(8px,2.4vh,28px)}
+#over h2{font:900 clamp(36px,min(13vw,17vh),120px)/1 var(--title);letter-spacing:.06em}
+#phrase{font-size:clamp(16px,min(5vw,5vh),32px);font-style:italic;color:#bdbdbd;max-width:20em}
+
+#flash,#blackout{position:absolute;inset:0;pointer-events:none;opacity:0}
+#flash{background:#fff;z-index:20}
+#blackout{background:#000;z-index:19}
+#flash.on,#blackout.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.grip{transition-duration:.01s}}
+
+/* botão de tela cheia (canto superior direito, sempre acessível) */
+.full{position:absolute;z-index:18;top:calc(10px + env(safe-area-inset-top));right:10px;width:40px;height:40px;padding:8px;
+  color:var(--ink);background:rgba(0,0,0,.45);border:1px solid #5a5240;cursor:pointer;touch-action:manipulation}
+.full svg{display:block;width:100%;height:100%}
+.full:hover,.full:focus-visible{background:var(--ink);color:#000;outline:none}
+.full[hidden]{display:none}
+
+/* game over / vitória: linha de estatísticas do arcade */
+#stat{white-space:pre-line;color:#b3a784;letter-spacing:.15em;font-size:clamp(13px,min(3.4vw,3.4vh),20px);line-height:1.5}
+#btnNext[hidden],#stat[hidden],#phrase[hidden],#score[hidden]{display:none}
+
+#audioErr{max-width:26em;font-size:13px;color:#8a6a4a;letter-spacing:.05em}
+#audioErr[hidden]{display:none}

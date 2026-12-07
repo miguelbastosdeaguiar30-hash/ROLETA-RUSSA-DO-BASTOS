@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roleta-Russa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- AVISO INICIAL -->
+  <section id="warn" class="screen active">
+    <div class="warn-box">
+      <p class="w1">ATENÇÃO:</p>
+      <p class="w2">ESSE JOGO CONTÉM CONTEÚDO ENVOLVENDO MORTES E ARMAS DE FOGO.</p>
+      <p class="w3">NÃO REPITA ISSO EM CASA.</p>
+    </div>
+    <p id="audioErr" hidden></p>
+    <p id="warnHint">toque na tela ou pressione uma tecla para continuar</p>
+  </section>
+
+  <!-- MENU PRINCIPAL -->
+  <section id="menu" class="screen">
+    <div class="logo-lockup">
+      <h1>ROLETA<br>RUSSA</h1>
+      <div class="logo-bastos" aria-label="Bastos">BASTOS</div>
+    </div>
+    <p class="sub">dez câmaras. uma bala.</p>
+    <div class="menu-btns">
+      <button id="btnPlay" class="btn big">JOGAR</button>
+      <button id="btnTwo" class="btn big">2 JOGADORES</button>
+      <button id="btnArcade" class="btn big">ARCADE</button>
+    </div>
+    <p id="record" class="sub"></p>
+  </section>
+
+  <!-- PARTIDA: o porão, vista lateral 2D -->
+  <section id="game" class="screen">
+    <div id="hud">
+      <div id="turn">SUA VEZ</div>
+      <p id="score" hidden></p>
+      <p id="log" aria-live="polite"></p>
+    </div>
+
+    <div id="stage"><div id="scene">
+      <div id="wall"></div>                                    <!-- slot: ART.background -->
+      <div id="floor"></div>
+      <div id="lamp"><i class="cord"></i><i id="bulb"></i></div>
+
+      <!-- jogador à ESQUERDA (slot: ART.player) / adversário à DIREITA (slot: ART.cpu) -->
+      <div id="char-player" class="fig art-slot" data-slot="player"><svg viewBox="0 0 100 140"><circle cx="52" cy="20" r="15"/><path d="M62 18l6 6-6 3z"/><path d="M30 38Q48 34 64 40L66 82 34 84Z"/><path d="M34 84H88V98H34Z"/><path d="M78 98H90L92 136H80Z"/><path d="M18 40h5v60h-5zM18 98h40v5H18zM20 103h4v33h-4zM54 103h4v33h-4z"/></svg></div>
+      <div id="char-cpu" class="fig art-slot" data-slot="cpu"><svg viewBox="0 0 100 140"><circle cx="52" cy="20" r="15"/><path d="M62 18l6 6-6 3z"/><path d="M30 38Q48 34 64 40L66 82 34 84Z"/><path d="M34 84H88V98H34Z"/><path d="M78 98H90L92 136H80Z"/><path d="M18 40h5v60h-5zM18 98h40v5H18zM20 103h4v33h-4zM54 103h4v33h-4z"/></svg></div>
+
+      <div id="table"></div>                                   <!-- slot: ART.table -->
+
+      <!-- mãos (elementos separados, PNG transparente) -->
+      <div class="hands" id="hands-player"><span class="hand l art-slot" data-slot="handL"></span><span class="hand r art-slot" data-slot="handR"></span></div>
+      <div class="hands" id="hands-cpu"><span class="hand l art-slot" data-slot="handCpuL"></span><span class="hand r art-slot" data-slot="handCpuR"></span></div>
+
+      <!-- O ÚNICO revólver do jogo (slot: ART.gun) -->
+      <div id="gun"><div class="gunart art-slot" data-slot="gun"><svg viewBox="0 0 120 60"><path class="wood" d="M11 26h17l2 8q-4 17-17 24L3 51q7-8 8-25z"/><rect x="62" y="13" width="55" height="10" rx="1"/><rect x="62" y="24" width="40" height="5" rx="2"/><path d="M110 13l3-5 3 5z"/><path d="M12 12h30v20H30l-4-4H12z"/><rect class="cyl" x="40" y="9" width="25" height="23" rx="3"/><rect class="fl" x="46" y="12" width="3" height="17"/><rect class="fl" x="53" y="12" width="3" height="17"/><rect class="fl" x="60" y="12" width="3" height="17"/><path d="M12 12l-6-7 7-1 5 6z"/><path d="M28 31q8 14 20 0" fill="none" stroke-width="2.5"/><path d="M36 31l2 6 2-6z"/></svg></div><i class="flame"></i></div>
+
+      <div id="cone"></div>
+      <div id="shade"></div>
+    </div></div>
+
+    <!-- botões: sobem de baixo da tela e descem quando uma ação é escolhida -->
+    <div id="actions">
+      <button id="btnSpin" class="btn">GIRAR CILINDRO</button>
+      <button id="btnSelf" class="btn">ATIRAR EM SI</button>
+      <button id="btnFoe" class="btn">ATIRAR NO OPONENTE</button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="over" class="screen">
+    <h2 id="overTitle">GAME OVER</h2>
+    <p id="phrase"></p>
+    <p id="stat" hidden></p>
+    <button id="btnNext" class="btn" hidden>PRÓXIMO ADVERSÁRIO</button>
+    <button id="btnMenu" class="btn">VOLTAR AO MENU</button>
+  </section>
+
+  <!-- tela cheia -->
+  <button id="btnFull" class="full" aria-label="Tela cheia" title="Tela cheia">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <div id="flash"></div>
+  <div id="blackout"></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
