@@ -1,0 +1,18 @@
+{
+  "background_color": "#322c29",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "ROLETA DO BASTOS",
+  "orientation": "landscape",
+  "scope": "/",
+  "short_name": "ROLETA DO BASTOS",
+  "start_url": "/https://miguelbastosdeaguiar30-hash.github.io/ROLETA-RUSSA-DO-BASTOS/",
+  "theme_color": "#393331",
+  "id": "Bastos",
+  "description": "Roleta russa generica",
+  "lang": "pt",
+  "display_override": [
+    "fullscreen",
+    "window-controls-overlay"
+  ]
+}
