@@ -1,13 +1,15 @@
+
 {
-  "background_color": "#322c29",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "./",
   "name": "ROLETA DO BASTOS",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "ROLETA DO BASTOS",
-  "start_url": "/",
-  "theme_color": "#393331",
-  "id": "Bastos",
-  "description": "Roleta russa generica"
+  "short_name": "BASTOS",
+  "description": "Um jogo de suspense e estratégia. Dez câmaras. Uma bala.",
+  "dir": "ltr",
+  "lang": "pt-BR",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#050403",
+  "theme_color": "#393331"
 }
